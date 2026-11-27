@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Namnklapp — klappa ihop ett namn</title>
+<meta name="description" content="Skriv ett barns namn, så klappar Kotten ihop det i färgade brickor: ett slag per del. Barnet klappar självt och hör hur många slag just det namnet har. Stavelsemedvetenhet, svensk röst, ingen förlust — lek för barn 4–7 år. Klarar helt offline.">
+<meta property="og:title" content="Namnklapp — klappa ihop ett namn">
+<meta property="og:description" content="Skriv ett namn, klappa ett slag per del i färgade brickor. Ditt eget namn är det första du äger — nu går det att klappa.">
+<meta property="og:image" content="https://namnklapp.shipholm.dev/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6f3e4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #e6f3e4; font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+    overscroll-behavior: none;
+  }
+  #c { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  .lgr22 {
+    position: fixed; left: 8px; bottom: 4px; opacity: .45;
+    font-size: 12px; color: #3f3a34; text-decoration: none;
+    background: rgba(255,250,243,.8); border-radius: 8px; padding: 2px 6px; z-index: 3;
+  }
+  /* Skriftfältet — enbart på startsidan, göms i spelet så inget ligger över trumman. */
+  #skriv {
+    position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%);
+    width: min(92vw, 430px); display: flex; flex-direction: column; gap: 12px;
+    z-index: 4; align-items: stretch;
+  }
+  #skriv[hidden] { display: none !important; }
+  #namnIn {
+    font: 700 22px ui-rounded, "Trebuchet MS", system-ui, sans-serif; color: #3f3a34;
+    background: rgba(255,253,247,.97); border: 3px solid rgba(150,113,70,.4);
+    border-radius: 18px; padding: 14px 16px; text-align: center; outline: none;
+    -webkit-user-select: text; user-select: text; touch-action: auto;
+    caret-color: #4fae94; min-height: 60px; box-sizing: border-box;
+  }
+  #namnIn::placeholder { color: #a9a196; opacity: 1; }
+  #skicka {
+    font: 800 24px ui-rounded, "Trebuchet MS", system-ui, sans-serif; color: #fffaf3;
+    background: #4fae94; border: none; border-radius: 18px; padding: 15px 16px;
+    min-height: 60px; cursor: pointer; box-shadow: 0 5px 0 #3d8b76;
+    touch-action: manipulation;
+  }
+  #skicka:active { transform: translateY(3px); box-shadow: 0 2px 0 #3d8b76; }
+  .chiprad { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .chip {
+    font: 700 16px ui-rounded, "Trebuchet MS", system-ui, sans-serif; color: #3f3a34;
+    background: rgba(255,250,243,.95); border: 2px solid rgba(150,113,70,.35);
+    border-radius: 999px; padding: 10px 14px; min-height: 48px; cursor: pointer;
+    touch-action: manipulation;
+  }
+  .chip:active { background: #fdf0d2; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="skriv">
+  <input id="namnIn" type="text" maxlength="16" placeholder="Skriv ett namn"
+         autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  <button id="skicka" type="button">KLAPPA!</button>
+  <div class="chiprad" id="chiprad">
+    <button class="chip" type="button" data-namn="Marre">Marre</button>
+    <button class="chip" type="button" data-namn="Elsa">Elsa</button>
+    <button class="chip" type="button" data-namn="Noah">Noah</button>
+    <button class="chip" type="button" data-namn="Mira">Mira</button>
+    <button class="chip" type="button" data-namn="Vilma">Vilma</button>
+    <button class="chip" type="button" data-namn="Kotten">Kotten</button>
+  </div>
+</div>
+<a class="lgr22" href="larare.html" aria-label="Lärarsida">Lgr22</a>
+<script src="kotten.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="sma-ljud.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

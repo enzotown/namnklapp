@@ -1,0 +1,15 @@
+# Meningar som spelas in till Namnklapp (en mening per rad)
+Namnklapp!
+Skriv ett namn. Sen klappar vi det!
+Lyssna först!
+Nu klappar du!
+Klappa ett slag till!
+Tre namn! Nu är det fest!
+Fler namn!
+Bra klappat!
+Ett slag!
+Två slag!
+Tre slag!
+Fyra slag!
+Fem slag!
+Sex slag!
