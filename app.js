@@ -487,7 +487,7 @@ function drawIntro() {
 
 function drawSpel() {
   drawBg(false);
-  text('Namnklapp', L.startX, L.top, L.titleFs, COL.dim, 'left');
+  text('Namnklapp', Math.max(L.startX, 78), L.top, L.titleFs, COL.dim, 'left');
   drawMedaljer();
   drawBricks();
 
