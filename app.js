@@ -99,6 +99,9 @@ const G = {
 };
 window.__errs = [];
 
+/* Skolappar's snippet (index.html): one name clapped is a round, for a teacher's class mode */
+const report = (name, value) => window.skolappar?.event(name, value);
+
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function now() { return (performance.now() - T0) / 1000; }
 
@@ -572,6 +575,7 @@ function startNamn(namn) {
   for (let i = 0; i < st.length; i++) G.beats.push(G.t0 + i * BEAT);
   G.demoVisas = 0;
   synnaSkriv();
+  report('round_start');
   speak(namn, true);
 }
 
@@ -604,6 +608,7 @@ function barnetsSlag() {
 
 function klarat() {
   G.phase = 'klart';
+  report('round_done', 100);   // no wrong claps: the name clapped is the task done
   G.stars = Math.min(SESSION, G.stars + 1);
   G.namnKlara.push(G.namn);
   SND.win();
